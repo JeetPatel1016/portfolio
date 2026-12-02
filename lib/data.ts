@@ -84,8 +84,8 @@ export const projects: Project[] = [
       kind: "image",
       src: "/projects/up-for-grabs.webp",
       alt: "The Up For Grabs home page in the redesigned dark theme",
-      width: 1600,
-      height: 900,
+      width: 2400,
+      height: 1350,
     },
   },
 ];

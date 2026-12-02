@@ -14,7 +14,7 @@ export default function ProjectMediaFrame({ media }: { media: ProjectMedia }) {
             alt={media.alt}
             width={media.width}
             height={media.height}
-            sizes="(max-width: 1023px) 100vw, 560px"
+            sizes="(max-width: 1440px) 100vw, 1360px"
           />
         )}
       </div>

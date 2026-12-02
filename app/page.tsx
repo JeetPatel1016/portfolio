@@ -17,7 +17,7 @@ export default function Home() {
       <section
         aria-labelledby="hero-title"
         className="rs-glow rs-glow-blue"
-        style={{ padding: "clamp(64px, 9vw, 128px) clamp(20px, 4vw, 32px) clamp(64px, 8vw, 96px)" }}
+        style={{ padding: "clamp(64px, 9vw, 128px) var(--page-x) clamp(64px, 8vw, 96px)" }}
       >
         <HeroWave />
         <div className="jp-container" style={{ zIndex: 1 }}>
@@ -60,19 +60,21 @@ export default function Home() {
           <h2 id="work-title" className="rs-display rs-display-xl">Projects</h2>
           {projects.map((p) => (
             <article key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="jp-case">
-              <div className="jp-case-text">
-                <p className="jp-kicker">{p.kicker}</p>
-                <h3 id={`${p.id}-title`} className="jp-case-title">{p.title}</h3>
-                <dl className="jp-case-dl">
-                  <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-                  <div><dt>Built</dt><dd>{p.built}</dd></div>
-                  <div><dt>Results</dt><dd>{p.results}</dd></div>
-                </dl>
-                <a className="jp-link" href={p.link.href} style={{ alignSelf: "flex-start" }}>
+              <div className="jp-case-head">
+                <div>
+                  <p className="jp-kicker">{p.kicker}</p>
+                  <h3 id={`${p.id}-title`} className="jp-case-title">{p.title}</h3>
+                </div>
+                <a className="jp-link" href={p.link.href}>
                   {p.link.label}
                 </a>
               </div>
               <ProjectMediaFrame media={p.media} />
+              <dl className="jp-case-dl">
+                <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+                <div><dt>Built</dt><dd>{p.built}</dd></div>
+                <div><dt>Results</dt><dd>{p.results}</dd></div>
+              </dl>
             </article>
           ))}
         </div>
@@ -98,7 +100,7 @@ export default function Home() {
 
       {/* SKILLS */}
       <section id="skills" aria-labelledby="skills-title" style={{ padding: "clamp(64px, 8vw, 96px) 0" }}>
-        <div className="jp-container" style={{ padding: "0 clamp(20px, 4vw, 32px)" }}>
+        <div className="jp-container" style={{ padding: "0 var(--page-x)" }}>
           <h2 id="skills-title" className="rs-display rs-display-xl">Skills</h2>
         </div>
         <SkillsMarquee />
@@ -109,7 +111,7 @@ export default function Home() {
         id="contact"
         aria-labelledby="contact-title"
         className="rs-glow rs-glow-green"
-        style={{ padding: "clamp(64px, 8vw, 96px) clamp(20px, 4vw, 32px) 0" }}
+        style={{ padding: "clamp(64px, 8vw, 96px) var(--page-x) 0" }}
       >
         <div className="jp-container" style={{ display: "flex", flexWrap: "wrap", gap: "48px 64px", alignItems: "flex-start" }}>
           <div style={{ flex: "1 1 400px", minWidth: 0, display: "flex", flexDirection: "column", gap: 24 }}>
