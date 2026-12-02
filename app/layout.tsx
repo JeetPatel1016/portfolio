@@ -1,44 +1,31 @@
-import Header from "@/components/header";
+import type { Metadata } from "next";
+import { Geist, Inter, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { profile } from "@/lib/data";
 import "./globals.css";
-import { Inter } from "next/font/google";
-import ActiveSectionContextProvider from "@/context/active-section-context";
-import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
-import ThemeContextProvider from "@/context/theme-context";
-import { Toaster } from "react-hot-toast";
 
-import { Analytics } from "@vercel/analytics/react";
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument-serif" });
 
-const inter = Inter({ subsets: ["latin"] });
+const title = `${profile.name} | Full-stack engineer`;
+const description = `${profile.headline} ${profile.subtitle}`;
 
-export const metadata = {
-  title: "Jeet Patel | Personal Portfolio",
-  description: "Jeet is a full-stack developer with 2 years of experience.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-jeetpatel1016.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
-      >
-        <div className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#4d3d3d]"></div>
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#373450]"></div>
+export const viewport = { themeColor: "#000000" };
 
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer />
-            <Analytics />
-            <Toaster position="top-right" />
-            <ThemeSwitch />
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${geist.variable} ${instrumentSerif.variable}`}>
+      <body>
+        {children}
+        <Analytics />
       </body>
     </html>
   );
