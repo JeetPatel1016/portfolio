@@ -99,11 +99,11 @@ export default function Home() {
       </section>
 
       {/* SKILLS */}
-      <section id="skills" aria-labelledby="skills-title" style={{ padding: "clamp(64px, 8vw, 96px) 0" }}>
-        <div className="jp-container" style={{ padding: "0 var(--page-x)" }}>
+      <section id="skills" aria-labelledby="skills-title" className="jp-section" style={{ paddingTop: "clamp(64px, 8vw, 96px)" }}>
+        <div className="jp-container">
           <h2 id="skills-title" className="rs-display rs-display-xl">Skills</h2>
+          <SkillsMarquee />
         </div>
-        <SkillsMarquee />
       </section>
 
       {/* CONTACT */}

@@ -17,6 +17,11 @@ function Icon({ kind }: { kind: SkillIcon }) {
   );
 }
 
+// Copies of each row in the track. The animation moves the track by -50%, so
+// half of it (COPIES / 2 sets) must be at least as wide as the container (max 1440px).
+// Each row is about 1,000–1,200px wide, so 4 copies leave no gap at any width.
+const COPIES = 4;
+
 export default function SkillsMarquee() {
   return (
     <div style={{ marginTop: 48, display: "flex", flexDirection: "column", gap: 20 }}>
@@ -31,15 +36,17 @@ export default function SkillsMarquee() {
                 </li>
               ))}
             </ul>
-            {/* Duplicate set so the loop is seamless; hidden from assistive tech. */}
-            <div className="jp-marquee-set" aria-hidden="true">
-              {row.items.map((it) => (
-                <span key={it.name} className="jp-marquee-item">
-                  <Icon kind={it.icon} />
-                  {it.name}
-                </span>
-              ))}
-            </div>
+            {/* Visual repeats for a seamless loop; hidden from assistive tech. */}
+            {Array.from({ length: COPIES - 1 }, (_, copy) => (
+              <div key={copy} className="jp-marquee-set" aria-hidden="true">
+                {row.items.map((it) => (
+                  <span key={it.name} className="jp-marquee-item">
+                    <Icon kind={it.icon} />
+                    {it.name}
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       ))}
