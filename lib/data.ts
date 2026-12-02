@@ -15,7 +15,9 @@ export const profile = {
   },
 } as const;
 
-export type ProjectVisual = "optimizer-chart" | "synth" | "theme-compare";
+export type ProjectMedia =
+  | { kind: "video"; src: string; poster: string; alt: string; width: number; height: number }
+  | { kind: "image"; src: string; alt: string; width: number; height: number };
 
 export type Project = {
   id: string;
@@ -25,7 +27,7 @@ export type Project = {
   built: string;
   results: string;
   link: { label: string; href: string };
-  visual: ProjectVisual;
+  media: ProjectMedia;
 };
 
 export const projects: Project[] = [
@@ -40,7 +42,14 @@ export const projects: Project[] = [
     results:
       "87.8% of oracle profit on held-out simulations, compared with 68.6% for rule-based windows, and 2 profitable campaigns wrongly paused per run instead of 32.",
     link: { label: "View the source →", href: "https://github.com/JeetPatel1016/campaign-optimizer" },
-    visual: "optimizer-chart",
+    media: {
+      kind: "video",
+      src: "/projects/campaign-optimizer.mp4",
+      poster: "/projects/campaign-optimizer-poster.webp",
+      alt: "Demo of the Campaign Optimizer dashboard: daily recommendations, a campaign's ROAS corrected for late revenue, and backtest results against an oracle",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     id: "p5x",
@@ -53,7 +62,13 @@ export const projects: Project[] = [
     results:
       "167 automated tests, saw aliasing below −54 dB up to C8, and about 6% of one CPU core with 5 voices held.",
     link: { label: "View the source →", href: "https://github.com/JeetPatel1016/p5x" },
-    visual: "synth",
+    media: {
+      kind: "image",
+      src: "/projects/p5x.webp",
+      alt: "The P5X synthesizer panel: oscillator, mixer, filter and amplifier sections above a 61-key keyboard",
+      width: 1600,
+      height: 900,
+    },
   },
   {
     id: "up-for-grabs",
@@ -65,7 +80,13 @@ export const projects: Project[] = [
     // TODO(Jeet): replace with a measured result (PR merged, contrast ratios met) and link the PR.
     results: "Merged into the live site at up-for-grabs.net.",
     link: { label: "Visit the site →", href: "https://up-for-grabs.net/" },
-    visual: "theme-compare",
+    media: {
+      kind: "image",
+      src: "/projects/up-for-grabs.webp",
+      alt: "The Up For Grabs home page in the redesigned dark theme",
+      width: 1600,
+      height: 900,
+    },
   },
 ];
 

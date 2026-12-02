@@ -182,7 +182,12 @@ textarea.rs-input { height: auto; min-height: 128px; resize: vertical; }
   font-size: 12px; line-height: 1.5; color: var(--ash);
 }
 
-.sr-only-figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* Project media: real screenshots and demo video, framed like the design's cards. */
+.jp-media {
+  display: block; overflow: hidden; border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline-strong); background: var(--surface-deep);
+}
+.jp-media img, .jp-media video { display: block; width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -1,6 +1,6 @@
 import ContactForm from "@/components/contact-form";
 import HeroWave from "@/components/hero-wave";
-import ProjectVisualFor from "@/components/project-visuals";
+import ProjectMediaFrame from "@/components/project-media";
 import SkillsMarquee from "@/components/skills-marquee";
 import { experience, profile, projects } from "@/lib/data";
 
@@ -72,7 +72,7 @@ export default function Home() {
                   {p.link.label}
                 </a>
               </div>
-              <ProjectVisualFor visual={p.visual} />
+              <ProjectMediaFrame media={p.media} />
             </article>
           ))}
         </div>
