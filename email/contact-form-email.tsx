@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Html,
   Body,
@@ -10,35 +9,30 @@ import {
   Section,
   Text,
 } from "@react-email/components";
-import { Tailwind } from "@react-email/tailwind";
 
 type ContactFormEmailProps = {
+  name: string;
+  topic: string;
   message: string;
   senderEmail: string;
 };
 
-export default function ContactFormEmail({
-  message,
-  senderEmail,
-}: ContactFormEmailProps) {
+export default function ContactFormEmail({ name, topic, message, senderEmail }: ContactFormEmailProps) {
   return (
     <Html>
       <Head />
       <Preview>New message from your portfolio site</Preview>
-      <Tailwind>
-        <Body className="bg-gray-100 text-black">
-          <Container>
-            <Section className="bg-white borderBlack my-10 px-10 py-4 rounded-md">
-              <Heading className="leading-tight">
-                You received the following message from the contact form
-              </Heading>
-              <Text>{message}</Text>
-              <Hr />
-              <Text>The sender's email is: {senderEmail}</Text>
-            </Section>
-          </Container>
-        </Body>
-      </Tailwind>
+      <Body style={{ backgroundColor: "#f4f4f5", color: "#09090b", fontFamily: "sans-serif" }}>
+        <Container>
+          <Section style={{ backgroundColor: "#ffffff", margin: "40px 0", padding: "16px 40px", borderRadius: 6 }}>
+            <Heading as="h2">New message from the portfolio contact form</Heading>
+            <Text>Topic: {topic}</Text>
+            <Text style={{ whiteSpace: "pre-wrap" }}>{message}</Text>
+            <Hr />
+            <Text>From: {name ? `${name} <${senderEmail}>` : senderEmail}</Text>
+          </Section>
+        </Container>
+      </Body>
     </Html>
   );
 }
