@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ProjectMedia } from "@/lib/data";
+import ClickToPlayVideo from "./click-to-play-video";
 import DemoVideo from "./demo-video";
 
 export default function ProjectMediaFrame({ media }: { media: ProjectMedia }) {
@@ -7,7 +8,7 @@ export default function ProjectMediaFrame({ media }: { media: ProjectMedia }) {
     <figure className="jp-case-figure">
       <div className="jp-media">
         {media.kind === "video" ? (
-          <DemoVideo {...media} />
+          media.playback === "click" ? <ClickToPlayVideo {...media} /> : <DemoVideo {...media} />
         ) : (
           <Image
             src={media.src}

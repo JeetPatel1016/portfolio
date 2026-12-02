@@ -203,3 +203,18 @@ textarea.rs-input { height: auto; min-height: 128px; resize: vertical; }
   .jp-marquee-set { flex-wrap: wrap; gap: 16px 40px; padding-right: 0; }
   .jp-marquee-set[aria-hidden="true"] { display: none; }
 }
+
+/* ---------- Click-to-play video ---------- */
+.jp-player { position: relative; }
+.jp-play {
+  position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content;
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px 14px 18px;
+  border-radius: 9999px; border: 1px solid var(--hairline-strong); cursor: pointer;
+  background: rgba(0, 0, 0, 0.72); color: var(--ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-family: var(--font-ui); font-size: 15px; font-weight: 500; line-height: 1;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.jp-play:hover { background: rgba(0, 0, 0, 0.85); transform: scale(1.04); }
+.jp-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .jp-play, .jp-play:hover { transition: none; transform: none; } }

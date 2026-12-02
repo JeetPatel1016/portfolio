@@ -16,7 +16,16 @@ export const profile = {
 } as const;
 
 export type ProjectMedia =
-  | { kind: "video"; src: string; poster: string; alt: string; width: number; height: number }
+  | {
+      kind: "video";
+      // "autoplay": muted loop while on screen. "click": poster + play button, plays with sound.
+      playback: "autoplay" | "click";
+      src: string;
+      poster: string;
+      alt: string;
+      width: number;
+      height: number;
+    }
   | { kind: "image"; src: string; alt: string; width: number; height: number };
 
 export type Project = {
@@ -44,6 +53,7 @@ export const projects: Project[] = [
     link: { label: "View the source →", href: "https://github.com/JeetPatel1016/campaign-optimizer" },
     media: {
       kind: "video",
+      playback: "autoplay",
       src: "/projects/campaign-optimizer.mp4",
       poster: "/projects/campaign-optimizer-poster.webp",
       alt: "Demo of the Campaign Optimizer dashboard: daily recommendations, a campaign's ROAS corrected for late revenue, and backtest results against an oracle",
@@ -63,11 +73,13 @@ export const projects: Project[] = [
       "167 automated tests, saw aliasing below −54 dB up to C8, and about 6% of one CPU core with 5 voices held.",
     link: { label: "View the source →", href: "https://github.com/JeetPatel1016/p5x" },
     media: {
-      kind: "image",
-      src: "/projects/p5x.webp",
-      alt: "The P5X synthesizer panel: oscillator, mixer, filter and amplifier sections above a 61-key keyboard",
-      width: 1600,
-      height: 900,
+      kind: "video",
+      playback: "click",
+      src: "/projects/p5x-demo.mp4",
+      poster: "/projects/p5x.webp",
+      alt: "P5X demo with sound: a chord progression and melody played on the Demo Square Pad patch while the filter cutoff opens",
+      width: 1920,
+      height: 1080,
     },
   },
   {
